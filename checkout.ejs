@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Checkout - lab-final</title>
+  </head>
+  <body>
+    <% include ./partials/header.ejs %>
+    <h1>Checkout</h1>
+    <% if (errors) { %>
+      <ul style="color:red">
+        <% Object.keys(errors).forEach(function(k){ %>
+          <li><%= errors[k] %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <form method="post" action="/checkout">
+      <label>Name: <input name="name" value="<%= form.name || '' %>" /></label><br/>
+      <label>Email: <input name="email" value="<%= form.email || '' %>" /></label><br/>
+      <h3>Order Summary</h3>
+      <ul>
+        <% cart.items.forEach(function(i){ %>
+          <li><%= i.name %> x <%= i.quantity %> - <%= (i.price * i.quantity).toFixed(2) %></li>
+        <% }) %>
+      </ul>
+      <p><strong>Total: </strong><%= cart.total.toFixed(2) %></p>
+      <button>Place Order</button>
+    </form>
+  </body>
+</html>

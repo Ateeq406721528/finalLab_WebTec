@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Products - lab-final</title>
+  </head>
+  <body>
+    <% include ./partials/header.ejs %>
+    <h1>Products</h1>
+    <ul>
+      <% products.forEach(function(p){ %>
+        <li>
+          <strong><%= p.name %></strong> - <%= p.price %>
+          <form action="/cart/add" method="post" style="display:inline">
+            <input type="hidden" name="productId" value="<%= p._id %>" />
+            <input type="number" name="quantity" value="1" min="1" style="width:60px"/>
+            <button>Add to cart</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </body>
+</html>

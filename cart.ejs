@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Cart - lab-final</title>
+  </head>
+  <body>
+    <% include ./partials/header.ejs %>
+    <h1>Your Cart</h1>
+    <% if (msg) { %>
+      <p style="color:orange"><%= msg %></p>
+    <% } %>
+
+    <% if (!cart || cart.items.length === 0) { %>
+      <p>Cart is empty</p>
+    <% } else { %>
+      <table border="1" cellpadding="6">
+        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+        <% cart.items.forEach(function(i){ %>
+          <tr>
+            <td><%= i.name %></td>
+            <td><%= i.price %></td>
+            <td><%= i.quantity %></td>
+            <td><%= (i.price * i.quantity).toFixed(2) %></td>
+            <td>
+              <form method="post" action="/cart/remove">
+                <input type="hidden" name="productId" value="<%= i.productId %>" />
+                <button>Remove</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </table>
+      <p><strong>Total: </strong><%= cart.total.toFixed(2) %></p>
+      <a href="/checkout">Proceed to Checkout</a>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin - Orders</title>
+  </head>
+  <body>
+    <% include ./partials/header.ejs %>
+    <h1>Admin Orders</h1>
+    <table border="1" cellpadding="6">
+      <tr><th>ID</th><th>Name</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+      <% orders.forEach(function(o){ %>
+        <tr>
+          <td><%= o._id %></td>
+          <td><%= o.customerName %></td>
+          <td><%= o.totalAmount.toFixed(2) %></td>
+          <td><%= o.status %></td>
+          <td><%= new Date(o.createdAt).toLocaleString() %></td>
+          <td>
+            <% if (o.status !== 'Confirmed') { %>
+            <form method="post" action="/admin/orders/<%= o._id %>/confirm" style="display:inline">
+              <button>Confirm</button>
+            </form>
+            <% } %>
+            <% if (o.status !== 'Cancelled') { %>
+            <form method="post" action="/admin/orders/<%= o._id %>/cancel" style="display:inline">
+              <button>Cancel</button>
+            </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </body>
+</html>
